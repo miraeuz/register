@@ -1,7 +1,7 @@
 import json, sys, unittest, copy, hashlib, re
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'server'))
-from bot import validate_package, handle, Invalid, RemoteError
+from bot import validate_package, handle, Invalid, RemoteError, Telegram
 from pdf import build_pdf, PDFLayoutError
 BASE='https://example.github.io/shogirdlik/'
 CODE='0123456789abcdef0123456789abcdef'
@@ -42,4 +42,17 @@ class WorkerTests(unittest.TestCase):
  def test_oversize_layout(self):
   p=pack();p['data']['essay']='\n'.join(['Salom']*100);code,d=validate_package(p)
   with self.assertRaises(PDFLayoutError):build_pdf(d,'SH-'+code[:12].upper(),verify_url=BASE+'verify/?code='+code)
+ def test_malformed_metadata_and_admin_command(self):
+  r=FakeRegistry();t=FakeTelegram();m=message();m['document']['file_size']='1000';handle(m,t,r,999,BASE);self.assertFalse(r.records)
+  handle({'chat':{'id':999,'type':'private'},'text':'/confirm   '},t,r,999,BASE);self.assertTrue(t.messages)
+ def test_download_failure_can_be_retried(self):
+  r=FakeRegistry();t=FakeTelegram()
+  def fail(doc):raise RemoteError('Unavailable')
+  t.download=fail;handle(message(),t,r,999,BASE);self.assertFalse(r.records);self.assertFalse(t.pdfs);self.assertIn('qayta yuboring',t.messages[-1][1])
+ def test_deep_invalid_json_rejected(self):
+  r=FakeRegistry();t=FakeTelegram();t.download=lambda doc: ('['*1500+']'*1500).encode();handle(message(),t,r,999,BASE);self.assertFalse(r.records);self.assertFalse(t.pdfs)
+ def test_notification_failure_does_not_stop_worker(self):
+  tg=Telegram('test')
+  def fail(*args):raise RemoteError('Blocked')
+  tg.call=fail;self.assertIsNone(tg.say(123,'Test'))
 if __name__=='__main__':unittest.main()

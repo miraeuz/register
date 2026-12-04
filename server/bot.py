@@ -60,7 +60,11 @@ class Telegram:
         result=json.loads(request(self.base+method,json_bytes(params or {}),{'Content-Type':'application/json'}))
         if not result.get('ok'):raise RemoteError('Telegram rejected request')
         return result['result']
-    def say(self,chat,text):return self.call('sendMessage',{'chat_id':chat,'text':text,'link_preview_options':{'is_disabled':True}})
+    def say(self,chat,text):
+        # An applicant may block the bot after submitting. A notification failure
+        # must not hold up the entire polling queue or cause a duplicate PDF.
+        try:return self.call('sendMessage',{'chat_id':chat,'text':text,'link_preview_options':{'is_disabled':True}})
+        except RemoteError:return None
     def download(self,doc):
         file=self.call('getFile',{'file_id':doc['file_id']});path=file.get('file_path','')
         if not re.fullmatch(r'[A-Za-z0-9_./-]+',path) or '..' in path:raise RemoteError('Invalid file path')
@@ -100,7 +104,9 @@ def handle(msg,tg,registry,admin,base):
     if chat.get('type')!='private' or not isinstance(cid,int):return
     text=msg.get('text','')
     if isinstance(text,str) and cid==admin and text.startswith(('/confirm ','/reset ')):
-        cmd,code=text.split(maxsplit=1);r=registry.records.get(code)
+        parts=text.split(maxsplit=1)
+        if len(parts)!=2:tg.say(cid,'Ariza kodini kiriting.');return
+        cmd,code=parts;code=code.strip().lower();r=registry.records.get(code)
         if not r or r['status']!='pending':tg.say(cid,'Faqat noaniq (pending) ariza kodini kiriting.');return
         if cmd=='/confirm':r['status']='confirmed'
         else:del registry.records[code]
@@ -109,11 +115,12 @@ def handle(msg,tg,registry,admin,base):
         if isinstance(text,str) and text.startswith('/start'):tg.say(cid,'Shogirdlik portalida arizani ota-onangiz bilan to‘ldiring: '+base+'register/\nYuklangan .json faylni shu botga hujjat sifatida yuboring. Tasdiq kechikishi mumkin.')
         return
     doc=msg['document']
-    if not re.fullmatch(r'shogirdlik-[a-f0-9]{32}\.json',doc.get('file_name','')) or not 0<doc.get('file_size',0)<=MAX_BYTES:tg.say(cid,'Faqat portal yaratgan shogirdlik-….json faylini yuboring.');return
+    if not isinstance(doc,dict) or not isinstance(doc.get('file_name'),str) or not isinstance(doc.get('file_id'),str) or type(doc.get('file_size')) is not int or not re.fullmatch(r'shogirdlik-[a-f0-9]{32}\.json',doc['file_name']) or not 0<doc['file_size']<=MAX_BYTES:tg.say(cid,'Faqat portal yaratgan shogirdlik-….json faylini yuboring.');return
     try:
         raw=json.loads(tg.download(doc));code,data=validate_package(raw)
         if doc['file_name']!='shogirdlik-'+code+'.json':raise Invalid('Fayl nomi o‘zgargan. Portal orqali qayta oling.')
-    except (Invalid,ValueError,UnicodeError) as e:tg.say(cid,str(e) if isinstance(e,Invalid) else 'Fayl formati noto‘g‘ri. Portal orqali yangi fayl oling.');return
+    except RemoteError:tg.say(cid,'Faylni o‘qib bo‘lmadi. Arizani hujjat sifatida qayta yuboring.');return
+    except (Invalid,ValueError,UnicodeError,RecursionError) as e:tg.say(cid,str(e) if isinstance(e,Invalid) else 'Fayl formati noto‘g‘ri. Portal orqali yangi fayl oling.');return
     url=base+'verify/?code='+code;receipt='SH-'+code[:12].upper()
     if code in registry.records:
         r=registry.records[code];tg.say(cid,('Ariza avval ustozga yuborilgan.' if r['status']=='confirmed' else 'Ariza holati noaniq. Ustozga murojaat qiling.')+'\n'+url);return

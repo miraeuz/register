@@ -1,0 +1,48 @@
+/* V9 — clean developer environment. Motion is concentrated in the hero. */
+:root{--bg:#080f0c;--surface:#111c16;--line:#30483a;--accent:#a2f5b9;--muted:#a9c0b1;--ink:#edf5f0}
+body{background:radial-gradient(ellipse at 74% 4%,#143a2590,transparent 43rem),#080f0c}
+:root[data-theme=dark] .ambient-layer{opacity:.72!important;background:radial-gradient(ellipse at 78% 10%,#1a66301a,transparent 70%)}
+.ambient-layer .binary-rain{opacity:.88!important}
+.home-page .hero-v8{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;min-height:0!important;border-radius:1.45rem;border-color:#345943;background:radial-gradient(ellipse at 80% 48%,#1a4b2cbb,transparent 58%),linear-gradient(120deg,#0b1912,#0b1d14 75%,#0b1711)!important;box-shadow:0 1.5rem 4rem #0006!important}
+.hero-v8 .hero-rain{opacity:.65!important}
+.hero-v8:before{background:linear-gradient(90deg,#0a1710f7,#0a1710a6 43%,#0a17101a 70%)!important}
+.hero-v8 .hero-copy{padding:clamp(1.5rem,3.1vw,3rem);min-width:0}
+.hero-v8 .hero-copy h1{font-size:clamp(2.15rem,3.65vw,3.65rem);line-height:1.06;letter-spacing:-.049em;text-wrap:balance}
+.hero-v8 .hero-copy p{max-width:34rem;font-size:clamp(.88rem,1.15vw,1rem);line-height:1.75}
+.hero-v8 .hero-kicker{font-size:.68rem;letter-spacing:.12em}
+.hero-v8 .hero-actions{gap:.75rem;flex-wrap:wrap}
+.hero-v8 .hero-stats{margin-top:1.6rem;padding-top:1.1rem;gap:.8rem}
+.hero-v8 .terminal-wrap{padding:1.1rem 1.1rem 1.2rem 0}
+.studio-shell{min-width:0;isolation:isolate}
+.studio-stage{overflow:hidden;border-radius:1rem;background:radial-gradient(ellipse at 50% 48%,#24644355,transparent 67%)}
+.studio-grid{position:absolute;inset:6% 0;z-index:-1;background-image:linear-gradient(#6ee7a512 1px,transparent 1px),linear-gradient(90deg,#6ee7a512 1px,transparent 1px);background-size:1.8rem 1.8rem;mask-image:radial-gradient(ellipse,#000 12%,transparent 73%);pointer-events:none}
+.studio-halo{background:radial-gradient(ellipse,#60f7ab20,transparent 65%);filter:blur(.75rem)}
+.studio-static{padding:3.25rem 2.5rem;min-width:0}
+.studio-caption{padding:.55rem 1rem;color:#c4e3cc;font-size:.62rem;letter-spacing:.075em}
+.studio-caption span:last-child{color:#84c49d;font-size:.55rem;letter-spacing:.045em}
+.studio-bottom{border-top:1px solid #74c48a20;margin:.3rem .75rem 0;padding:.8rem 0 .3rem;font-size:.55rem}
+.studio-shell .mac-terminal{background:#0a1510;border-color:#74ae86;border-radius:.8rem;box-shadow:0 1.2rem 2.6rem #0009,0 .45rem 0 #142c20,0 .5rem 0 #3a5e46,0 0 2rem #83ffae15}
+.studio-shell .mac-bar{background:linear-gradient(110deg,#243b2c,#192b21);min-height:2.65rem;color:#d5e6da}
+.studio-shell .mac-tabs{background:#122019;flex-wrap:wrap;gap:.3rem;padding:.5rem .65rem}
+.studio-shell .mac-tabs button{min-height:2rem;font-size:.7rem;padding:.34rem .57rem}
+.studio-shell .mac-tabs button.selected{background:#294a36;border-color:#557d60;color:#b0f6c3}
+.studio-shell .mac-file{padding:.48rem .85rem;background:#0f1b14}
+.studio-shell .mac-code{font-size:clamp(.68rem,.98vw,.83rem);min-height:12rem;line-height:1.78;padding:.95rem .75rem;scrollbar-width:thin;scrollbar-color:#52795f transparent}
+.studio-shell .mac-console{min-height:5.8rem;background:#0e1c14}
+.studio-shell .mac-footer{background:#182e21;font-size:.59rem;letter-spacing:.03em}
+.studio-shell button:focus-visible,.code-window pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* A simple static language strip; no decorative windows behind text or forms. */
+.code-ribbon{margin:1.35rem 0 1.65rem;padding:.3rem 0 .55rem}
+.code-ribbon-grid{gap:.7rem;align-items:stretch}
+.code-window-ribbon,.code-window-ribbon:nth-child(even){animation:none!important;transform:none!important;margin-top:0;pointer-events:auto;user-select:text;box-shadow:none;background:#101c16;display:flex;flex-direction:column;font-size:.66rem}
+.code-window-ribbon .code-window-bar{padding:.55rem .6rem;background:#182a20;min-width:0;gap:.3rem}
+.code-window-ribbon .code-window-bar>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.code-window-ribbon pre{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#466b54 transparent;min-height:5.4rem}
+.code-window-ribbon .window-footer{margin-top:auto}
+.registration-main>.form-card,.verify-main .form-card{background:#101d16;box-shadow:0 1rem 3rem #0006;border-color:#3b5b46}
+.registration-main .guide-card{background:#111e17}.registration-main .field input,.registration-main .field select,.registration-main .field textarea{min-height:2.9rem}
+.registration-main .field label{line-height:1.45}.registration-main .field textarea{resize:vertical}
+@media(max-width:72rem){.hero-v8 .hero-copy h1{font-size:clamp(2rem,3.5vw,3rem)}.hero-v8 .hero-copy{padding:1.6rem}.studio-static{padding:3.25rem 1.625rem}.code-ribbon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:54rem){.home-page .hero-v8{grid-template-columns:minmax(0,1fr)}.hero-v8 .hero-copy{padding:1.6rem 1.5rem .4rem}.hero-v8 .hero-copy h1{font-size:clamp(2.2rem,6vw,3.1rem);text-wrap:initial}.hero-v8 .terminal-wrap{padding:.6rem .9rem 1.15rem}.hero-v8:before{background:linear-gradient(180deg,#09170fe8,#09170f35 85%)!important}.studio-shell{max-width:42rem;margin:auto}.studio-shell .mac-code{font-size:clamp(.68rem,2.1vw,.84rem)}}
+@media(max-width:36rem){.hero-v8 .hero-copy{padding:1.25rem 1.05rem .3rem}.hero-v8 .terminal-wrap{padding:.45rem .3rem .9rem}.hero-v8 .hero-copy h1{font-size:clamp(1.85rem,7.8vw,2.65rem)}.studio-static{padding:1.8rem .625rem}.studio-caption{padding:.45rem .65rem;font-size:.55rem}.studio-caption span:last-child{font-size:.48rem}.studio-shell .mac-tabs button{font-size:.65rem;padding:.3rem .44rem}.studio-shell .mac-code{padding:.65rem .4rem;min-height:10rem;font-size:clamp(.65rem,2.7vw,.75rem)}.studio-shell .mac-num{width:1.4rem}.studio-shell .mac-footer{font-size:.53rem}.studio-bottom{margin-inline:.65rem}.code-ribbon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.code-window-ribbon{font-size:.61rem}.ambient-layer .binary-rain{opacity:.7!important}}
+@media(prefers-reduced-motion:reduce){.ambient-layer .binary-rain{opacity:.55!important}.studio-halo{filter:none}}

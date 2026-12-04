@@ -1,13 +1,14 @@
-# Shogirdlik v8 — 3D Developer Universe / GitHub Pages
+# Shogirdlik v9 — Focused Developer Studio / GitHub Pages
 
 **No Netlify, external web server, third-party database, or extra secret.** The site is static; GitHub Actions periodically processes files received by your Telegram bot. A student must send the generated `.json` application as a Telegram document with a parent. This is not a direct browser-to-Telegram submission. The official PDF is generated only after validation on the GitHub runner, then sent privately to the teacher. The bot sends the applicant a receipt and verification link.
 
-## V8 visual upgrade
+## V9 visual upgrade and reliability fixes
 
-- The actual interactive macOS-style Developer Studio terminal is a Three.js `CSS3DObject` rendered using a perspective camera; its tabs and copy buttons remain real HTML controls. Optional WebGL wireframe geometry surrounds the terminal. The normal DOM terminal remains available if the Three.js modules cannot load; the CSS3D scene works without WebGL. The CSS3D renderer is designed for 100% browser/display zoom.
-- Python, C++, C#, Go, PHP and Django examples, floating code cards on every route and a visible six-window code strip on the homepage. Go/PHP are decorative examples, not a promise of an additional curriculum.
-- Denser green binary streams rise across the full viewport; the hero has an additional local canvas. The existing animation toggle also pauses floating code cards and neutralizes the terminal tilt. Reduced-motion preference and keyboard focus are respected. The page stays dark-only.
-- GitHub Pages and scheduled Telegram workflow, registration format, verification data and existing draft keys are unchanged. No new secrets are needed. The Three.js dependency is installed from npm during the normal GitHub build.
+- Removed all ten ambient code windows. The only animated full-page background is the green binary stream. The six language examples below the hero are stationary, scrollable, readable content; they do not overlap text or controls.
+- The live macOS-style terminal is still a real Three.js `CSS3DObject` with a perspective camera. The WebGL layer now renders a layered circuit chassis, two elliptical orbits, rotating wireframe nodes and luminous points behind the editor. A regular HTML editor is the fallback if Three.js cannot load; CSS3D remains available if WebGL cannot start or loses its context. The CSS3D renderer is designed for 100% browser/display zoom.
+- Pointer tilt is bounded and smoothed, reduced on narrow screens, and settles when keyboard focus enters the terminal. The WebGL loop stops when the hero is offscreen or the tab is hidden, and settles when the global animation toggle is paused. Responsive stage height follows the real editor size.
+- Page content renders immediately while public bot configuration loads. Direct links ending in `/register/index.html` and `/verify/index.html` work on repository subpaths. Draft restores reject malformed data and do not restore consent; verification rejects malformed registry records. Bot worker handles invalid document metadata, unreadable files and failed notification replies without blocking the entire queue.
+- Dark-only design, separate registration and verification routes, one-page A4 PDF, GitHub-only deployment and `token` / `user_id` secrets are preserved. Existing registry branch and application file format are unchanged.
 
 ## Deploy (GitHub only)
 
@@ -51,4 +52,4 @@ Local UI works without the bot but application file preparation is intentionally
 
 ## Known verification status
 
-Local Python/JS tests and PDF generation were executed; npm registry DNS was unavailable in the authoring environment, so the production React build, live GitHub Actions workflow, Telegram delivery and rendered browser layout have not been confirmed. The first Actions run is the real deployment check. GitHub scheduling is best-effort, not instant. If truly instant direct browser submissions are required, use an actual secure backend instead of Pages-only hosting.
+All 29 local tests (16 JavaScript and 13 Python) passed, including PDF generation, route parsing, malformed draft/registry handling and Telegram failure simulations. JavaScript syntax and static route generation were checked; npm registry DNS was unavailable in the authoring environment, so the production React build, live GitHub Actions workflow, Telegram delivery and rendered browser layout have not been confirmed. The first Actions run is the real deployment check. GitHub scheduling is best-effort, not instant. If truly instant direct browser submissions are required, use an actual secure backend instead of Pages-only hosting.
