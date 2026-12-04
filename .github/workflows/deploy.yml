@@ -1,0 +1,79 @@
+name: Shogirdlik — GitHub Pages and Telegram
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: shogirdlik-pages-and-bot
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDF dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test validation and PDF delivery logic
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Process private Telegram submissions
+        id: bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.token }}
+          TELEGRAM_USER_ID: ${{ secrets.user_id }}
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: python server/bot.py
+      - id: publish
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANGED: ${{ steps.bot.outputs.changed }}
+        run: |
+          if [[ "$EVENT" != schedule || "$CHANGED" == true ]]; then echo 'publish=true' >> "$GITHUB_OUTPUT"; else echo 'publish=false' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.publish.outputs.publish == 'true'
+        with:
+          node-version: '22'
+      - name: Install React dependencies
+        if: steps.publish.outputs.publish == 'true'
+        run: npm install --no-audit --no-fund
+      - name: Validate and build static pages (no Telegram secrets)
+        if: steps.publish.outputs.publish == 'true'
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm test
+          npm run build
+          test -f dist/register/index.html
+          test -f dist/verify/index.html
+          test -f dist/registry.json
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.publish == 'true'
+        with:
+          path: dist
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,24 @@
+{
+  "firstName": "Namuna",
+  "lastName": "O‘quvchi",
+  "parentFirst": "Namuna",
+  "parentLast": "Ota-ona",
+  "parentRelation": "Ona",
+  "birthDate": "2012-08-14",
+  "grade": "8-B",
+  "parentPhone": "+998 90 000 00 00",
+  "studentPhone": "",
+  "interests": [
+    "Dasturlash",
+    "Matematika"
+  ],
+  "otherInterests": "Shaxmat",
+  "skills": "Python asoslari va mantiqiy masalalar.",
+  "subjects": "Matematika va informatika.",
+  "clubs": "Ingliz tili to‘garagi, haftada ikki marta.",
+  "essay": "Men dasturlashni o‘rganishga qiziqaman. Kelajakda foydali dasturlar yaratishni istayman. Qiyin masalalarni yechishga harakat qilaman. Har kuni mashq qilishga vaqt ajrataman va ota-onam bilan reja tuzaman. Ustozdan yangi bilim olishni xohlayman.",
+  "parentConsent": true,
+  "rulesConsent": true,
+  "privacyConsent": true,
+  "requestId": "0123456789abcdef0123456789abcdef"
+}

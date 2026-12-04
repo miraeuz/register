@@ -1,0 +1,1 @@
+{"name":"shogirdlik-qabul","version":"7.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build && node scripts/pages.mjs","preview":"vite preview","test":"node --test tests/validation.test.js"},"dependencies":{"react":"19.0.0","react-dom":"19.0.0"},"devDependencies":{"vite":"^6.4.0"}}
